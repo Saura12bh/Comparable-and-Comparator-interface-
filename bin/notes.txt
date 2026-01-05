@@ -1,0 +1,368 @@
+Example:WAP to create class name as Employee with field id , name and sal and create 5 employee objects and store in list collection  and sort them using collections class 
+class Employee
+{ private int id;
+  private String name;
+  private int sal;
+  public Employee(){
+  }
+  public Employee(String name,int id,int sal)
+  {  this.name=name;
+     this.id=id;
+	 this.sal=sal;
+  }
+  public void setId(int id)
+  { this.id=id;
+  }
+  public int getId(){
+    return id;
+  }
+  public void setName(String name)
+    { this.name=name;
+	}
+  public String getName(){
+     return name;
+  }
+  public void setSal(int sal){
+    this.sal=sal;
+  }
+  public int getSal(){
+    return sal;
+   }
+}
+import java.util.*;
+public class EmpCollAPP
+{    public static void main(String x[])
+	 { 
+	    ArrayList al = new ArrayList();
+		al.add(new Employee("ABC",1,10000));
+		al.add(new Employee("MNO",3,20000));
+		al.add(new Employee("PQR",2,9000));
+		al.add(new Employee("STV",4,12000));
+		al.add(new Employee("XYZ",5,11000));
+		
+		System.out.println("Show Data before  sorting");
+		for(Object obj:al)
+		{Employee e=(Employee)obj;
+		  System.out.println(e.getId()+"\t"+e.getName()+"\t"+e.getSal());
+		}
+		Collections.sort(al);
+		System.out.println("Show Data after sorting");
+		for(Object obj:al)
+		{Employee e=(Employee)obj;
+		  System.out.println(e.getId()+"\t"+e.getName()+"\t"+e.getSal());
+		}
+	   
+	 }
+}
+Note: if we think about above code we get ClassCastException at program run time
+Because we store user defined objects in collection and try to sort collection using Collections.sort() method but Collections sort method cannot perform sorting on user defined objects because user defined object contain multiple field like as per our example we store Employee objects in collection which contain id,name and sal attributes we use Collections.sort() method for sort employee object but employee object contain three field id,name and sal and sort() method get confused using which field data should be sort like using id or using name or using sal so if we  want to solve this problem java suggest us the Comparable and Comparator interface to us 
+Q. What is a Comparable interface?
+Comparable interface is used for performing sorting with user defined data types or user defined objects using Collections.sort() method.
+Steps to work with Comparable interface
+Add java.lang package in application ____________________________________________
+import java.lang.*: it is the default package of java and you do not need to import it.
+
+
+Create POJO class and implements Comparable interface in it
+class Player implement Comparable
+{
+    private int id;
+	private String name;
+	private int run;
+	
+	public void setId(int id){
+	   this.id=id;
+	}
+	public int getId(){
+	  return id;
+	}
+	public void setName(String name)
+	{  this.name=name;
+	}
+	public String getName(){
+	   return name;
+	}
+	public void setRun(int run)
+	{ this.run=run;
+	}
+	public int getRun(){
+	   return run;
+	}
+}
+
+
+Override its compareTo() method and perform comparison 
+Note: compareTo() method is used for perform sorting with particular field of object 
+Example: we have a collection which contains a Player object with field id,name and run and we want to sort player data by using its id.
+   Rules of compareTo() method 
+If current object is greater than parameter object then return 1 
+If current object is less than parameter object then return -1
+If the current object is equal with the parameter object then return 0.
+Example with source using Comparable interface
+import java.util.*;
+class Player implements Comparable
+{   private int id;
+	private String name;
+	private int run;
+	public Player(String name,int id,int run)
+	{  this.name=name;
+	   this.id=id;
+	   this.run=run;
+	}
+	public void setId(int id){
+	   this.id=id;
+	}
+	public int getId(){
+	  return id;
+	}
+	public void setName(String name)
+	{  this.name=name;
+	}
+	public String getName(){
+	   return name;
+	}
+	public void setRun(int run)
+	{ this.run=run;
+	}
+	public int getRun(){
+	   return run;
+	}
+	public int compareTo(Object obj)
+	{   Player p1=(Player)obj;
+		if(this.id>p1.id)
+		{ return 1;
+		}
+		else if(this.id<p1.id){
+		   return -1;
+		}
+		else{
+		  return 0;
+		}
+	}
+}
+public class PlayerAPP
+{   public static void main(String x[])
+	{
+	    ArrayList al = new ArrayList();
+		  al.add(new Player("ABC",1,10000));
+		  al.add(new Player("MNO",3,9000));
+		  al.add(new Player("PQR",2,12000));
+		  al.add(new Player("STV",5,98000));
+		  al.add(new Player("STV",4,98000));
+		  System.out.println("Display player record before sort");
+		  for(Object obj:al)
+		  { Player p1=(Player)obj;
+		    System.out.println(p1.getId()+"\t"+p1.getName()+"\t"+p1.getRun());
+		  }
+		  Collections.sort(al);
+		 System.out.println("Display player record after sort");
+		 for(Object obj:al)
+		  { Player p1=(Player)obj;
+		    System.out.println(p1.getId()+"\t"+p1.getName()+"\t"+p1.getRun());
+		  }
+		  
+		  
+	
+	}
+}
+
+
+Example: WAP to create POJO class name as Product and store 5 product objects in Collection and sort Product data by using price 
+import java.util.*;
+class Product  implements Comparable 
+{  private int id;
+   private String name;
+   private int price;
+   
+   public Product(String name,int id,int price)
+   {  this.name=name;
+      this.id=id;
+	  this.price=price;
+   }
+   public void setId(int id)
+   { this.id=id;
+   }
+   public int getId(){
+     return id;
+   }
+   public void setName(String name)
+   { this.name=name;
+   }
+   public String getName(){
+      return name;
+   }
+   public void setPrice(int price)
+   { this.price=price;
+   }
+   public int getPrice()
+   {  return price;
+   }
+   public int compareTo(Object obj)
+   { Product p=(Product)obj;
+     return this.price>p.price?1:this.price<p.price?-1:0;
+	  
+   }
+}
+public class ProdCollAPP
+{
+    public static void main(String x[])
+	{
+	   ArrayList al = new ArrayList();
+	   al.add(new Product("ABC",1,100));
+	   al.add(new Product("MNO",3,10));
+	   al.add(new Product("ABC",2,1100));
+	   al.add(new Product("ABC",4,500));
+	   al.add(new Product("ABC",5,600));
+	   
+	   System.out.println("Display Product data without sorting");
+	   for(Object obj:al)
+	   { Product p=(Product)obj;
+	     System.out.println(p.getId()+"\t"+p.getName()+"\t"+p.getPrice());
+	   }
+	   System.out.println("Display Product data with sorting");
+	   Collections.sort(al);
+	   for(Object obj:al)
+	   { Product p=(Product)obj;
+	     System.out.println(p.getId()+"\t"+p.getName()+"\t"+p.getPrice());
+	   }
+	   
+	}
+}
+Comparator interface : Comparator interface is used for sort user defined objects but using multiple fields or attributes of POJO class.
+Example: we want to create POJO class name as Product with field id,name and price and we want to perform sorting of Product using following cases 
+Case 1: sort product by using id 
+Case 2: sort product by using price.
+Note: here we want to sort product or Product POJO class data by using two fields i.e id and price so we can perform this type of operation by using Comparator interface.
+Steps to use Comparator interface 
+Add java.util package in application : Comparator is interface from java.util package 
+Create POJO name s Product with field id,name and price
+Create extract class as per the sorting requirement and implement Comparator interface in it
+Now we want to sort Product data using id and price so we required create two classes one is used for sort data using id and one is used for data using price 
+
+Note: if we use Comparator interface we have compare() method which is used for perform comparison between two objects if first object is greater than second return 1, first object is less than second return -1 and first object is equal with second object return 0
+Use Collections.sort() method using a following version 
+	Collections.sort(List,Comparator):  this method is used for perform sorting according child class reference of Comparator means if we pass SortProductById reference then sort product by using id , if we pass SortProductByPrice then sort product using price 
+
+
+import java.util.*;
+class Product  
+{  private int id;
+   private String name;
+   private int price;
+   
+   public Product(String name,int id,int price)
+   {  this.name=name;
+      this.id=id;
+	  this.price=price;
+   }
+   public void setId(int id)
+   { this.id=id;
+   }
+   public int getId(){
+     return id;
+   }
+   public void setName(String name)
+   { this.name=name;
+   }
+   public String getName(){
+      return name;
+   }
+   public void setPrice(int price)
+   { this.price=price;
+   }
+   public int getPrice()
+   {  return price;
+   }
+}
+class SortProductById implements Comparator{
+	public int compare(Object obj1,Object obj2)
+	{
+		  Product p1=(Product)obj1;
+		  Product p2=(Product)obj2;
+		  if(p1.getId()>p2.getId())
+		  { return 1;
+		  }
+		  else if(p1.getId()<p2.getId())
+		  { return -1;
+		  }
+		  else{
+			  return 0;
+		  }
+	}
+}
+class SortProductByPrice implements Comparator 
+{
+	  public int compare(Object obj1,Object obj2)
+	  { Product p1=(Product)obj1;
+	    Product p2=(Product)obj2;
+		if(p1.getPrice()>p2.getPrice())
+		{ return 1;
+		}
+		else if(p1.getPrice()<p2.getPrice())
+		{ return -1;
+		}
+		else{
+			return 0;
+		}
+		
+	  }
+}
+public class ProdCollAPP
+{
+    public static void main(String x[])
+	{
+	   ArrayList al = new ArrayList();
+	   al.add(new Product("ABC",1,100));
+	   al.add(new Product("MNO",3,10));
+	   al.add(new Product("ABC",2,1100));
+	   al.add(new Product("ABC",4,500));
+	   al.add(new Product("ABC",5,600));
+	   
+	   System.out.println("Display Product data without sorting");
+	   for(Object obj:al)
+	   { Product p=(Product)obj;
+	     System.out.println(p.getId()+"\t"+p.getName()+"\t"+p.getPrice());
+	   }
+	   Scanner xyz= new Scanner(System.in);
+	   System.out.println("Enter your choice");
+	   int choice=xyz.nextInt();
+	   switch(choice)
+	   {
+		     case 1:
+			 SortProductById spid=new SortProductById();
+			 Collections.sort(al,spid);
+			 break;
+			 case 2:
+			 SortProductByPrice sprice=new SortProductByPrice();
+			 Collections.sort(al,sprice);
+			 break;
+			 default:
+			 System.out.println("Wrong choice");
+	   }
+	      System.out.println("Display Product data with sorting");
+	   for(Object obj:al)
+	   { Product p=(Product)obj;
+	     System.out.println(p.getId()+"\t"+p.getName()+"\t"+p.getPrice());
+	   }
+	   
+	}
+} 
+
+
+Example: WAP to create POJO class name as book with field id,name and version and sort data of book using a following field case 1: id and case 2: version 
+Q.  What is the difference between Comparable and Comparator?
+Comparable
+Comparator
+Comparable interface is member of java.lang package 
+Comparator interface is member of java.util package 
+Comparable is used for perform sorting with single attribute 
+Comparator is used for sorting with multiple attributes
+Comparable contain compareTo() method for sorting purpose
+Comparator contain compare() method for sorting purpose 
+Comparable use Collections.sort(List) method for sorting purpose 
+Comparator use Collections.sort(List,Comparator) method for sorting purpose
+
+
+
+
+
